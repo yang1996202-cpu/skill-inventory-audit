@@ -14,10 +14,11 @@ import html
 import json
 import os
 import re
+import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-DEFAULT_CONFIG_PATH = Path.home() / ".config" / "claude-code-skill-inventory" / "config.json"
+DEFAULT_CONFIG_PATH = Path.home() / ".config" / "claude-code-skill-discover" / "config.json"
 HOME = Path.home()
 
 CATEGORY_RULES = [
@@ -658,6 +659,7 @@ def build_parser():
     parser.add_argument("--config", default=str(DEFAULT_CONFIG_PATH), help="Config JSON path.")
     parser.add_argument("--plugin-root", default="~/.claude/plugins", help="Plugin root.")
     parser.add_argument("--output-dir", "-o", default="~/.claude", help="Output directory.")
+    parser.add_argument("--no-open", action="store_true", help="Do not open the HTML report automatically.")
     return parser
 
 
@@ -714,12 +716,18 @@ def main(argv=None):
 
     output_dir = expand(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    md_path = output_dir / "skill-inventory-report.md"
-    html_path = output_dir / "skill-inventory-report.html"
+    md_path = output_dir / "skill-discover-report.md"
+    html_path = output_dir / "skill-discover-report.html"
     md_path.write_text(render_markdown(data, analysis), encoding="utf-8")
     html_path.write_text(render_html(data, analysis), encoding="utf-8")
     print(f"Markdown 报告: {md_path}")
     print(f"HTML 报告:     {html_path}")
+
+    if not args.no_open:
+        try:
+            webbrowser.open(f"file://{html_path.resolve()}")
+        except Exception as e:
+            print(f"无法自动打开浏览器: {e}")
 
 
 if __name__ == "__main__":

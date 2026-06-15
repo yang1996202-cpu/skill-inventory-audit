@@ -1,9 +1,9 @@
 ---
-name: skill-inventory-audit
-description: 简洁盘点 Claude Code 的本地 skill 资产：告诉你有多少可用、从哪来、该清理什么。
+name: skill-discover
+description: 发现并盘点本机 Claude Code skill 资产：有多少可用、从哪来、该清理什么。
 ---
 
-# Claude Code Skill 盘点
+# Skill Discover
 
 一句话说明：**本机有多少 Claude Code skill 可用，从哪来，有什么问题该处理。**
 
@@ -18,7 +18,7 @@ description: 简洁盘点 Claude Code 的本地 skill 资产：告诉你有多�
 ## 运行
 
 ```bash
-python3 ~/.claude/skills/skill-inventory-audit/scripts/generate_report.py
+python3 ~/.claude/skills/skill-discover/scripts/generate_report.py
 ```
 
 默认只扫 `~/.claude/skills/` 和 `~/.claude/commands/`。
@@ -26,13 +26,13 @@ python3 ~/.claude/skills/skill-inventory-audit/scripts/generate_report.py
 ### 同时扫当前项目
 
 ```bash
-python3 ~/.claude/skills/skill-inventory-audit/scripts/generate_report.py --project
+python3 ~/.claude/skills/skill-discover/scripts/generate_report.py --project
 ```
 
 ### 自动发现隐藏/项目级 skill
 
 ```bash
-python3 ~/.claude/skills/skill-inventory-audit/scripts/generate_report.py --discover
+python3 ~/.claude/skills/skill-discover/scripts/generate_report.py --discover
 ```
 
 这会从 `~` 开始递归查找所有 `.claude/skills/` 和 `.claude/commands/`，默认深度 4。
@@ -40,24 +40,20 @@ python3 ~/.claude/skills/skill-inventory-audit/scripts/generate_report.py --disc
 ### 只扫指定范围
 
 ```bash
-python3 ~/.claude/skills/skill-inventory-audit/scripts/generate_report.py \
+python3 ~/.claude/skills/skill-discover/scripts/generate_report.py \
   --discover --search-root ~/projects --maxdepth 3
 ```
 
 ## 输出
 
-- Markdown：`~/.claude/skill-inventory-report.md`
-- HTML：`~/.claude/skill-inventory-report.html`
+- Markdown：`~/.claude/skill-discover-report.md`
+- HTML：`~/.claude/skill-discover-report.html`
 
-用浏览器打开 HTML：
-
-```bash
-open ~/.claude/skill-inventory-report.html
-```
+HTML 报告生成后会自动用默认浏览器打开。不需要自动打开时加 `--no-open`。
 
 ## 配置
 
-可以创建 `~/.config/claude-code-skill-inventory/config.json`：
+可以创建 `~/.config/claude-code-skill-discover/config.json`：
 
 ```json
 {
